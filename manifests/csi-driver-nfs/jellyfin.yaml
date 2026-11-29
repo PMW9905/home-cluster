@@ -21,7 +21,7 @@ metadata:
 provisioner: nfs.csi.k8s.io
 parameters:
   server: truenas.parkiki.org
-  share: /mnt/HDDPool/k3s
+  share: /mnt/fast_storage/talos
   subDir: jellyfin-config
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
@@ -36,7 +36,7 @@ metadata:
 provisioner: nfs.csi.k8s.io
 parameters:
   server: truenas.parkiki.org
-  share: /mnt/HDDPool/k3s
+  share: /mnt/fast_storage/talos
   subDir: jellyfin-cache
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
