@@ -18,9 +18,17 @@ nodes:
   - host: cp1
     ip: 192.168.1.11
     role: control-plane
+    data:
+      link: enp0s20f0u
+
   - host: cp2
     ip: 192.168.1.12
     role: control-plane
+    data:
+      link: enp0s20f0u
+      
   - host: cp3
     ip: 192.168.1.13
     role: control-plane
+    data:
+      link: enp0s20f0u

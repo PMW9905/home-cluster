@@ -2,7 +2,7 @@
 # All three minis expose the same onboard NIC as `eno1` (Intel I219-LM, e1000e).
 apiVersion: v1alpha1
 kind: LinkConfig
-name: eno1
+name: {{ .Node.Data.link }}
 addresses:
   - address: {{ .Node.IP }}/{{ .Data.prefix }}
 routes:
@@ -11,7 +11,7 @@ routes:
 apiVersion: v1alpha1
 kind: Layer2VIPConfig
 name: {{ .Data.vip }}
-link: eno1
+link: {{ .Node.Data.link }}
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
