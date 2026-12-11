@@ -25,6 +25,28 @@ spec:
             enabled: true
             storageClass: "jellyfin-media-storageclass"
             size: 7Ti
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            memory: 4Gi
+
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          timeoutSeconds: 10
+          periodSeconds: 30
+          failureThreshold: 10
+
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          timeoutSeconds: 10
+          periodSeconds: 15
+          failureThreshold: 6
   destination:
     server: https://kubernetes.default.svc
     namespace: jellyfin
