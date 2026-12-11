@@ -16,8 +16,8 @@ spec:
       valuesObject:
         persistence:
           config:
-            enabled: true
-            storageClass: "jellyfin-config-storageclass"
+            enabled: false
+            #storageClass: "jellyfin-config-storageclass"
           cache:
             enabled: true
             storageClass: "jellyfin-cache-storageclass"
