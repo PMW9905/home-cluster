@@ -7,46 +7,51 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
-    repoURL: https://jellyfin.github.io/jellyfin-helm
-    chart: jellyfin
-    targetRevision: 3.7.0
-    helm:
-      releaseName: jellyfin
-      valuesObject:
-        replicaCount: 0
-        persistence:
-          config:
-            enabled: true
-            storageClass: "jellyfin-config-storageclass"
-          cache:
-            enabled: false
-          media:
-            enabled: true
-            storageClass: "jellyfin-media-storageclass"
-            size: 7Ti
-        resources:
-          requests:
-            cpu: 500m
-            memory: 1Gi
-          limits:
-            memory: 4Gi
+  sources:
+    - repoURL: https://jellyfin.github.io/jellyfin-helm
+      chart: jellyfin
+      targetRevision: 3.7.0
+      helm:
+        releaseName: jellyfin
+        valuesObject:
+          replicaCount: 1
 
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: http
-          timeoutSeconds: 10
-          periodSeconds: 30
-          failureThreshold: 10
+          # RWO block volume + SQLite: stop the old pod before starting the new one
+          deploymentStrategy:
+            type: Recreate
 
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: http
-          timeoutSeconds: 10
-          periodSeconds: 15
-          failureThreshold: 6
+          persistence:
+            config:
+              enabled: true
+              existingClaim: jellyfin-config-iscsi
+            media:
+              enabled: true
+              storageClass: "jellyfin-media-storageclass"
+              size: 7Ti
+
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 4Gi
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 10
+            periodSeconds: 30
+            failureThreshold: 10
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 10
+            periodSeconds: 15
+            failureThreshold: 6
+
   destination:
     server: https://kubernetes.default.svc
     namespace: jellyfin
