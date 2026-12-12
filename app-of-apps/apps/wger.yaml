@@ -1,0 +1,74 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wger
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://wger-project.github.io/helm-charts
+      chart: wger
+      targetRevision: 2.1.0
+      helm:
+        releaseName: wger
+        valuesObject:
+          app:
+            timezone: America/Chicago
+            persistence:
+              existingClaim:
+                enabled: true
+                media: wger-media
+                static: wger-static
+                celeryBeat: wger-celery-beat
+
+          # Enabled only so the chart sets SITE_URL / CSRF_TRUSTED_ORIGINS.
+          # The class matches no IngressClass, so Traefik ignores the Ingress it creates;
+          # routing is done by manifests/wger/ingressroute.yaml.
+          ingress:
+            enabled: true
+            ingressClassName: unused
+            url: wger.parkiki.org
+            tls: true
+
+          postgres:
+            settings:
+              existingSecret: wger-postgres
+              superuser:
+                value: null
+                secretKey: POSTGRES_USER
+              superuserPassword:
+                value: null
+                secretKey: POSTGRES_PASSWORD
+            userDatabase:
+              existingSecret: wger-postgres
+              name:
+                value: null
+                secretKey: POSTGRES_DB
+              user:
+                value: wger
+                secretKey: USERDB_USER
+              password:
+                value: null
+                secretKey: USERDB_PASSWORD
+            storage:
+              persistentVolumeClaimName: wger-postgres-iscsi
+
+          redis:
+            storage:
+              requestedSize: null
+
+    - repoURL: https://github.com/PMW9905/home-cluster.git
+      targetRevision: main
+      path: manifests/wger
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wger
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
