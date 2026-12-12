@@ -57,7 +57,7 @@ spec:
 
           redis:
             storage:
-              requestedSize: null
+              requestedSize: ""
 
     - repoURL: https://github.com/PMW9905/home-cluster.git
       targetRevision: main
