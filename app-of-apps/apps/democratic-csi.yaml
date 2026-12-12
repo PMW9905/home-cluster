@@ -1,0 +1,68 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: democratic-csi
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://democratic-csi.github.io/charts/
+    chart: democratic-csi
+    targetRevision: 0.15.1
+    helm:
+      releaseName: democratic-csi
+      valuesObject:
+        csiDriver:
+          # PVs reference this exact name in spec.csi.driver
+          name: "org.democratic-csi.node-manual"
+          # node-manual uses the external attacher (VolumeAttachment objects)
+          attachRequired: true
+          # let kubelet apply the pod's fsGroup to the ext4 volume (useful for a non-root Jellyfin)
+          fsGroupPolicy: File
+
+        driver:
+          config:
+            driver: node-manual
+
+        controller:
+          # node-manual only needs the attacher; no provisioning, resizing or snapshots
+          externalAttacher:
+            enabled: true
+          externalProvisioner:
+            enabled: false
+          externalResizer:
+            enabled: false
+          externalSnapshotter:
+            enabled: false
+          driver:
+            image:
+              tag: v1.9.5
+
+        node:
+          # Talos: run the host's iscsiadm via nsenter (needs the siderolabs/iscsi-tools extension)
+          hostPID: true
+          driver:
+            image:
+              tag: v1.9.5
+            extraEnv:
+              - name: ISCSIADM_HOST_STRATEGY
+                value: nsenter
+              - name: ISCSIADM_HOST_PATH
+                value: /usr/local/sbin/iscsiadm
+            iscsiDirHostPath: /var/iscsi
+            iscsiDirHostPathType: ""
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: democratic-csi
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    # democratic-csi's node pod is privileged, so its namespace must allow that
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
