@@ -8,51 +8,55 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://democratic-csi.github.io/charts/
-    chart: democratic-csi
-    targetRevision: 0.15.1
-    helm:
-      releaseName: democratic-csi
-      valuesObject:
-        csiDriver:
-          # PVs reference this exact name in spec.csi.driver
-          name: "org.democratic-csi.node-manual"
-          # node-manual uses the external attacher (VolumeAttachment objects)
-          attachRequired: true
-          # let kubelet apply the pod's fsGroup to the ext4 volume (useful for a non-root Jellyfin)
-          fsGroupPolicy: File
+    - repoURL: https://github.com/PMW9905/home-cluster.git
+      targetRevision: main
+      path: manifests/democratic-csi
 
-        driver:
-          config:
-            driver: node-manual
+    - repoURL: https://democratic-csi.github.io/charts/
+      chart: democratic-csi
+      targetRevision: 0.15.1
+      helm:
+        releaseName: democratic-csi
+        valuesObject:
+          csiDriver:
+            # PVs reference this exact name in spec.csi.driver
+            name: "org.democratic-csi.node-manual"
+            # node-manual uses the external attacher (VolumeAttachment objects)
+            attachRequired: true
+            # let kubelet apply the pod's fsGroup to the ext4 volume (useful for a non-root Jellyfin)
+            fsGroupPolicy: File
 
-        controller:
-          # node-manual only needs the attacher; no provisioning, resizing or snapshots
-          externalAttacher:
-            enabled: true
-          externalProvisioner:
-            enabled: false
-          externalResizer:
-            enabled: false
-          externalSnapshotter:
-            enabled: false
           driver:
-            image:
-              tag: v1.9.5
+            config:
+              driver: node-manual
 
-        node:
-          # Talos: run the host's iscsiadm via nsenter (needs the siderolabs/iscsi-tools extension)
-          hostPID: true
-          driver:
-            image:
-              tag: v1.9.5
-            extraEnv:
-              - name: ISCSIADM_HOST_STRATEGY
-                value: nsenter
-              - name: ISCSIADM_HOST_PATH
-                value: /usr/local/sbin/iscsiadm
-            iscsiDirHostPath: /var/iscsi
-            iscsiDirHostPathType: ""
+          controller:
+            # node-manual only needs the attacher; no provisioning, resizing or snapshots
+            externalAttacher:
+              enabled: true
+            externalProvisioner:
+              enabled: false
+            externalResizer:
+              enabled: false
+            externalSnapshotter:
+              enabled: false
+            driver:
+              image:
+                tag: v1.9.5
+
+          node:
+            # Talos: run the host's iscsiadm via nsenter (needs the siderolabs/iscsi-tools extension)
+            hostPID: true
+            driver:
+              image:
+                tag: v1.9.5
+              extraEnv:
+                - name: ISCSIADM_HOST_STRATEGY
+                  value: nsenter
+                - name: ISCSIADM_HOST_PATH
+                  value: /usr/local/sbin/iscsiadm
+              iscsiDirHostPath: /var/iscsi
+              iscsiDirHostPathType: ""
   destination:
     server: https://kubernetes.default.svc
     namespace: democratic-csi

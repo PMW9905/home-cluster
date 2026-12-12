@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: jellyfin-config-iscsi
+spec:
+  capacity:
+    storage: 20Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: org.democratic-csi.node-manual
+    readOnly: false
+    fsType: ext4
+    volumeHandle: jellyfin-config-iscsi
+    volumeAttributes:
+      portal: "192.168.1.9:3260"
+      iqn: "iqn.2005-10.org.freenas.ctl:jellyfin-iscsi"
+      lun: "0"
+      node_attach_driver: iscsi
+      provisioner_driver: node-manual
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jellyfin-config-iscsi
+  namespace: jellyfin
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  volumeName: jellyfin-config-iscsi
+  resources:
+    requests:
+      storage: 20Gi
