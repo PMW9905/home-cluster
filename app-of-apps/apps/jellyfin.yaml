@@ -19,8 +19,7 @@ spec:
             enabled: true
             storageClass: "jellyfin-config-storageclass"
           cache:
-            enabled: true
-            storageClass: "jellyfin-cache-storageclass"
+            enabled: false
           media:
             enabled: true
             storageClass: "jellyfin-media-storageclass"
