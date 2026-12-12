@@ -7,7 +7,7 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
+  sources:
     - repoURL: https://github.com/PMW9905/home-cluster.git
       targetRevision: main
       path: manifests/democratic-csi
