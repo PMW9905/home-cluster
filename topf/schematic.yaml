@@ -1,4 +1,6 @@
 customization:
+  extraKernelArgs:
+    - usbcore.autosuspend=-1
   systemExtensions:
     officialExtensions:
       - siderolabs/i915
