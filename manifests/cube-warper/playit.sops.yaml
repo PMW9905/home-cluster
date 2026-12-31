@@ -1,0 +1,25 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: playit-sopssecret
+    namespace: cube-warper
+spec:
+    secretTemplates:
+        - name: ENC[AES256_GCM,data:97lzcK1PMbTybGMI2qg=,iv:lSprzHjAh99d7EJP2N1zQaSddtZtGtuy8S06LygNK2g=,tag:vUUsnUrhZCf0T8S4pOytiQ==,type:str]
+          stringData:
+            SECRET_KEY: ENC[AES256_GCM,data:JwC4FJ3UtxTFZP1TBwmiU4Cbas6GEPTugg9go9dwWhMa4IanaEPEVoK02zc06kkSZKhmHmxafbQeuAbQFEJCiw==,iv:UXY2Z4cy+6T9YzZ2In5VTHhIFFAi7DccwOf2og3VjjY=,tag:fgtLDI3htcJ5wZasGBzwLQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3QXpJMGhZZlZ1TkI0Z3Q0
+            citwNHk1R3NaVzVhdHJHUGNvM05scGxyRURjCkhuMjFZOThSbXFlQkpKb2R2a3JU
+            MHh3aEFJTVM1TDh4RnBMOGR2d010ZkEKLS0tIDdHYjY5Tm16eUJIWThYK1ZKd2lI
+            T0dtK3V5RW1tU2xrQ3hyV2MwV3oyZ0kK6e9iJx+YSNPM22RVMo9tqjDSiiMCgg3H
+            HEbTQMctfd1XlMXQ6z1QOKP4AhQWbH1uhGZPyHMgYkY0fttMLnyumA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age155d2jtjazy7m54j8p24p75z3v8aajacantxffwmvkyc83f8m0yxq2lyjgj
+    encrypted_suffix: Templates
+    lastmodified: "2026-12-31T00:16:16Z"
+    mac: ENC[AES256_GCM,data:HaIfdL3H/Lo+UPCtWTf+zAAkrcggFv8bR6pE/ISu9co9xlZOjEam/e58IVEQVm3if/tybOVKtJ/X5GV1gRa/F7LUfnHrga115s4j+dm7xZ/fIAyCwK2+9yvOiAY/sGtj0h3IHSV96s1u1elPiLXH4yJPNHaNExzRYvnFdWantU4=,iv:a/Tv7hMBA4I6kEQLsPbQ1ogEMmUEK4Z3RSHgh+9zolE=,tag:pTkNyzIxs26XHTlxN8hmag==,type:str]
+    version: 3.13.3

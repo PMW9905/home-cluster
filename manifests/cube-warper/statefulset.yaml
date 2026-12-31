@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: cube-warper
+  namespace: cube-warper
+spec:
+  serviceName: cube-warper
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cube-warper
+  template:
+    metadata:
+      labels:
+        app: cube-warper
+    spec:
+      containers:
+        - name: cube-warper
+          image: itzg/minecraft-server:java17
+          resources:
+            requests:
+              memory: "12Gi"
+            limits:
+              memory: "12Gi"
+          ports:
+            - containerPort: 25565
+          envFrom:
+            - secretRef:
+                name: cube-warper-secrets
+          env:
+            - name: EULA
+              value: "TRUE"
+
+            # --- Modpack ---
+            - name: TYPE
+              value: AUTO_CURSEFORGE
+            - name: CF_SLUG
+              value: cube-warper
+            - name: CF_FILENAME_MATCHER
+              value: "version 1.15"
+
+            # --- Server ---
+            - name: MEMORY
+              value: "10G"
+            - name: ONLINE_MODE
+              value: "TRUE"
+            - name: ENABLE_WHITELIST
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "20"
+
+            # --- RCON ---
+            - name: ENABLE_RCON
+              value: "TRUE"
+            - name: RCON_BINDING
+              value: "127.0.0.1"
+
+          volumeMounts:
+            - name: data
+              mountPath: /data
+
+        # ---------- Playit.gg sidecar ----------
+        - name: playit
+          image: ghcr.io/playit-cloud/playit-agent:2.1.1
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "256Mi"
+          envFrom:
+            - secretRef:
+                name: playit-secrets
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cube-warper-iscsi

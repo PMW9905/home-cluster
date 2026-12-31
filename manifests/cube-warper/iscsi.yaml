@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: cube-warper-iscsi
+spec:
+  capacity:
+    storage: 30Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: org.democratic-csi.node-manual
+    readOnly: false
+    fsType: ext4
+    volumeHandle: cube-warper-iscsi
+    volumeAttributes:
+      portal: "192.168.1.9:3260"
+      iqn: "iqn.2005-10.org.freenas.ctl:cube-warper-iscsi"
+      lun: "0"
+      node_attach_driver: iscsi
+      provisioner_driver: node-manual
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cube-warper-iscsi
+  namespace: cube-warper
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  volumeName: cube-warper-iscsi
+  resources:
+    requests:
+      storage: 30Gi

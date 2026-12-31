@@ -1,0 +1,27 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: cube-warper-sopssecret
+    namespace: cube-warper
+spec:
+    secretTemplates:
+        - name: ENC[AES256_GCM,data:MB3ArveHPxI6a2vkfAS9d8Gtqg==,iv:2ZthnctzYCOIEkOPEp8QWDws9MTyPA6eXHnWsRBSjIE=,tag:4ADvASvu7u36wYVCMCjjog==,type:str]
+          stringData:
+            RCON_PASSWORD: ENC[AES256_GCM,data:17T0qVY63yoHmc1KtLKj6OiC,iv:CPS784DXlzApxESUnnhv3RHVdE42qf83Vckk+cMp9GY=,tag:ZATy7fkZd+ghmj7wRUjIQw==,type:str]
+            CF_API_KEY: ENC[AES256_GCM,data:rqmC9cn0tNbw3vgu3M9XJOquO7h4ujyxJHKhzbqWqP523DxH,iv:mhBxbdI6m38at6KDFEksOmeJMNWo4osOlzE8z1covtc=,tag:uv1Sr0QqSGDR/LQPDMBilQ==,type:str]
+            WHITELIST: ENC[AES256_GCM,data:h2LFYXmKp5hsbBpRKk4=,iv:JUY6oUB/WoOQcxt4GKJISzVkTHiRK1ItL6tkfFtyhNY=,tag:99riEZ5nfhHCwDJbjR4xGg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBVb1I5N3hWNEczeFhXRTgr
+            OGRFb2tPeXlEbUJrM2k3bnpNTzIrU3dNQmowCnpnVE16L0hMLzZIMzNVNkttN21I
+            VGdPcGcxZFJwUm1NcGQyZUxNRFVlaWsKLS0tIHdkN1g0b2xBaUkzdTRnclN3NVo5
+            WmFwZ0R5am9MRU9OanFsWDUreEJLM28Kr0YRchPoQUAfXNb2nGsNjnfsBCr8Bmf1
+            ND3J+IZOX1nHijau79BN6GDLgJOGo+4genEONVEO7m7o1y2lkcFf9Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age155d2jtjazy7m54j8p24p75z3v8aajacantxffwmvkyc83f8m0yxq2lyjgj
+    encrypted_suffix: Templates
+    lastmodified: "2026-12-31T00:12:34Z"
+    mac: ENC[AES256_GCM,data:tAgcul1V3dAEKLBQWu2FtQpCOzzUV6+yk8DQjOwJj83kC3cY9xltuejRXWKbYGMtoRwAg9ar5OdVjCy1XjKM3Qxw/5QudXBAR1t/F5yNANEHSQ8Obg29k5/EbdESXNh+rdpfXmDuXHyFPRrTumHqJackgvnTDGGCZka9csdXRdI=,iv:PkF0QBsCGlGMRvAiwQ/4jLyNpyDeiHvdHL7zmZskhdY=,tag:qqFCBZC3ZPEisv1xj9xvtQ==,type:str]
+    version: 3.13.3
