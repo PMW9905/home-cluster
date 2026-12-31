@@ -50,6 +50,8 @@ spec:
               value: "20"
             - name: SPAWN_PROTECTION
               value: "0"
+            - name: ENABLE_COMMAND_BLOCK
+              value: "TRUE"
 
             # --- RCON ---
             - name: ENABLE_RCON
