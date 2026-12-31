@@ -37,7 +37,7 @@ spec:
             - name: CF_SLUG
               value: cube-warper
             - name: CF_FILENAME_MATCHER
-              value: "version 1.15"
+              value: "version-1.15"
 
             # --- Server ---
             - name: MEMORY
