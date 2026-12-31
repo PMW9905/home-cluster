@@ -8,7 +8,7 @@ spec:
         - name: ENC[AES256_GCM,data:MB3ArveHPxI6a2vkfAS9d8Gtqg==,iv:2ZthnctzYCOIEkOPEp8QWDws9MTyPA6eXHnWsRBSjIE=,tag:4ADvASvu7u36wYVCMCjjog==,type:str]
           stringData:
             RCON_PASSWORD: ENC[AES256_GCM,data:17T0qVY63yoHmc1KtLKj6OiC,iv:CPS784DXlzApxESUnnhv3RHVdE42qf83Vckk+cMp9GY=,tag:ZATy7fkZd+ghmj7wRUjIQw==,type:str]
-            CF_API_KEY: ENC[AES256_GCM,data:rqmC9cn0tNbw3vgu3M9XJOquO7h4ujyxJHKhzbqWqP523DxH,iv:mhBxbdI6m38at6KDFEksOmeJMNWo4osOlzE8z1covtc=,tag:uv1Sr0QqSGDR/LQPDMBilQ==,type:str]
+            CF_API_KEY: ENC[AES256_GCM,data:Vg4CELU04a9ma80+5n3G3rmfz9mRG44DfEF08LdF++DlBcw2PNDOtVomxe4MwmYAaz9Yy/XP8fcLR8OP,iv:GTfsbJe83ckZh7OkA/K8NkJUUNG8MlPlZTLRkZeRM9I=,tag:7rLIXvkWuwiEbZv6/WSZzw==,type:str]
             WHITELIST: ENC[AES256_GCM,data:h2LFYXmKp5hsbBpRKk4=,iv:JUY6oUB/WoOQcxt4GKJISzVkTHiRK1ItL6tkfFtyhNY=,tag:99riEZ5nfhHCwDJbjR4xGg==,type:str]
 sops:
     age:
@@ -22,6 +22,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age155d2jtjazy7m54j8p24p75z3v8aajacantxffwmvkyc83f8m0yxq2lyjgj
     encrypted_suffix: Templates
-    lastmodified: "2026-12-31T00:12:34Z"
-    mac: ENC[AES256_GCM,data:tAgcul1V3dAEKLBQWu2FtQpCOzzUV6+yk8DQjOwJj83kC3cY9xltuejRXWKbYGMtoRwAg9ar5OdVjCy1XjKM3Qxw/5QudXBAR1t/F5yNANEHSQ8Obg29k5/EbdESXNh+rdpfXmDuXHyFPRrTumHqJackgvnTDGGCZka9csdXRdI=,iv:PkF0QBsCGlGMRvAiwQ/4jLyNpyDeiHvdHL7zmZskhdY=,tag:qqFCBZC3ZPEisv1xj9xvtQ==,type:str]
+    lastmodified: "2026-12-31T00:30:08Z"
+    mac: ENC[AES256_GCM,data:Ts6X8pDfk2cyWZLGFNTOApX1q0rrGgNJvR48hk3Ld0MNrN9aJj03xu5radbz60Cyl2J/H1IZQQUy/xoUOWSGOfcGaZqQBJpd/GmCZWybunIfVweawd34M8QOgt7L4qTNU8XIZgDJqAMgv4KhGl7arPQ6UNfbiet7zYyraSo3QKY=,iv:dqOxP1iWLZOLWfqtDz3YV/xm7iU/CTHaN0MMV1L+bCY=,tag:wf15ibrbsAUVBPTwvHub9Q==,type:str]
     version: 3.13.3
