@@ -48,6 +48,8 @@ spec:
               value: "TRUE"
             - name: MAX_PLAYERS
               value: "20"
+            - name: SPAWN_PROTECTION
+              value: "0"
 
             # --- RCON ---
             - name: ENABLE_RCON
